@@ -1,0 +1,261 @@
+/* Prevent adjustments of font size after orientation changes.  */
+html {
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  height: 100%;
+}
+
+/*---- apply a natural box layout model to all elements -------*/
+* {
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box; /*---- padding is inside, margin is outside -------*/
+}
+
+body {
+  height: 100%;
+  font-family: $defaultFont;
+  font-weight: $normalWeight;
+  color: $fontColor;
+}
+
+#headerWrapper {
+  background-color: $primaryColor;
+  color: $secondaryColor;
+  padding: $gutter;
+  text-align: center;
+}
+
+header {
+  display: grid;
+  /* logo, title, phone, nav - give each its own column so the hamburger can sit on the right */
+  grid-template-columns: 50px auto 44px 44px;
+  column-gap: $gutter;
+  align-items: center;
+  padding: .5rem $gutter;
+  span {
+    font-size: 1.6rem;
+    font-weight: $lightWeight;
+    color: $secondaryColor;
+  }
+
+
+
+
+  .header-phone {
+    margin-left: auto;
+    color: $secondaryColor;
+    text-decoration: none;
+    font-weight: $boldWeight;
+    font-size: 0.95rem;
+    align-self: center;
+  }
+
+  /* ensure the primary nav (hamburger) sits in the rightmost grid column */
+  #primaryNav {
+    justify-self: end;
+    align-self: center;
+  }
+}
+
+
+
+
+/* --------------------------------------NAV SECTION --------------------------------------------------*/
+
+#primaryNav button::before {
+  content: "\2630";
+}
+
+#primaryNav button {
+  border: none;
+  background: none;
+  font-size: 2rem;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+
+#primaryNav ul {
+  position: absolute;
+  right: $gutter;
+  width: 200px;
+  background-color: #fff;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-shadow: 0 0 10px #aaa;
+  text-align: right;
+  display: none;
+  li a {
+    color: $primaryColor;
+    display: block;
+    padding: .75rem $gutter;
+    text-decoration: none;
+  }
+  li.active a {
+    background-color: $secondaryColor;
+    color: white;
+    font-weight: $normalWeight;
+  }
+}
+
+#primaryNav button.open::before {
+  content: "\2715";
+}
+
+#primaryNav ul.open {
+  display: block;
+}
+
+
+
+/* -----------------------------------nav ends -------------------------------*/
+
+
+main img {
+  width: 100%;
+  height: auto;
+}
+
+/* top spacing for the intro paragraph beside the iPhone graphic */
+.intro {
+  margin-top: 3rem;
+}
+
+//styling the rows
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 1rem 0;
+  padding: 0 8px;
+  //border: pink 1px solid;
+}
+
+//styling the columns
+.column {
+  padding: 0 8px;
+  margin: 8px 0;
+  //border: #d90fa3 1px dashed;
+}
+
+
+
+
+
+//create the for loop 
+
+@for $i from 1 through 12 {
+  $width: calc($i /12) *100%;
+  .small-#{$i} {flex-basis: $width;}
+
+}
+
+.line, .round, .fill, .shadow {padding: 8px 8px;}
+.line {border: 1px #bbb solid;}
+.round {border-radius: 9px;}
+.fill {background-color: #eee;}
+.shadow {box-shadow: 0 0 10px #aaa;}
+
+
+
+
+
+// begin footer
+
+#footerWrapper {
+  background-color: $primaryColor;
+}
+footer {
+  padding: 0.5rem $gutter;
+  /* layout the three footer columns: contact, social, location */
+  div {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  // optional section styles
+
+  section.contact {
+    p {
+      font-size: 1.2rem;
+      margin: 0.5rem 0;
+        color: $secondaryColor;
+    }
+    ion-icon {
+      color: $secondaryColor;
+      padding-right: 5px;
+    }
+    /* make contact links (email, phone, portfolio) match white color and remove underline */
+    a {
+      color: $secondaryColor;
+      text-decoration: none;
+    }
+  } // end contact
+
+  section.social {
+    /* stack heading over the icons; align to the right when laid out in the footer */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+
+    h2 {
+      margin: 0 0 0.5rem 0;
+      align-self: center;
+      text-align: center;
+      color: $secondaryColor;
+    }
+
+    /* remove default list styling and lay icons out horizontally */
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      align-self: flex-end;
+    }
+
+    ul li {
+      margin: 0;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0.25rem;
+      padding: 0.5rem;
+      color: rgb(255, 255, 255);
+      text-decoration: none;
+      &:hover {
+        color: $fontColor;
+      }
+    }
+  } // end social
+
+  section.location {
+    font-size: 1rem;
+    color: $secondaryColor;
+  } // end location
+
+  p.legal {
+    margin: 0;
+    font-weight: $lightWeight;
+    text-align: center;
+    color: rgb(0, 0, 0);
+  }
+}

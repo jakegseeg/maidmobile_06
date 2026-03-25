@@ -1,0 +1,71 @@
+#headerWrapper {
+  header {
+    padding: 2rem $gutter;
+    /* medium screens: slightly larger icon */
+    ion-icon {
+      font-size: 2.4rem;
+      color: rgb(255, 255, 255);
+      line-height: 1;
+      display: inline-block;
+    }
+  }
+  h1 {
+    font-size: 2rem;
+  }
+}
+
+/* Constrain header and nav to the same centered content width so left edges align */
+header {
+  max-width: 960px;
+  margin: 0 auto;
+  padding-left: $gutter;
+  padding-right: $gutter;
+  box-sizing: border-box;
+
+  /* make room for logo, title, phone and nav (4 items) */
+  grid-template-columns: 50px auto auto auto;
+
+}
+
+/* ensure the primary nav sits at the right edge of the header grid */
+#primaryNav {
+  justify-self: end;
+  align-self: center;
+}
+ 
+/*----------------------------------------- NAV SECTION ----------------------------------------- */
+
+#primaryNav button {
+  display: none;
+}
+
+#primaryNav ul, #primaryNav ul.open {
+  display: flex;
+  justify-content: flex-end;
+  width: auto;
+  position: static;
+  border: none;
+  box-shadow: none;
+  li a {
+    padding: .4rem 1rem;
+  }
+  a:hover {
+    text-decoration: underline 4px $accentColor;
+  }
+}
+
+
+
+/*----------------------------------------- NAV SECTION ----------------------------------------- */
+
+@for $i from 1 through 12 {
+  $width: calc($i/12) *100%;
+  .medium-#{$i} {flex-basis: $width;}
+
+}
+
+footer div {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+}
